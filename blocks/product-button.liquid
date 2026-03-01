@@ -1,0 +1,70 @@
+<style>
+  .block-button-{{ block.id }} button {
+    {%- if block.settings.button_font -%}
+      {{ block.settings.button_font | font_face: font_display: 'swap' }}
+      font-family: {{ block.settings.button_font.family }}, {{ block.settings.button_font.fallback_families }};
+    {%- else -%}
+      font-family: sans-serif;
+    {%- endif -%}
+
+    font-size: {{ block.settings.button_size }}px;
+    background-color: {{ block.settings.button_bg_color }};
+    color: #ffffff;
+    padding: 15px 40px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+    transition: opacity 0.3s;
+  }
+  .block-button-{{ block.id }} button:hover {
+    opacity: 0.8;
+  }
+</style>
+
+<div class="block-button-{{ block.id }}" {{ block.shopify_attributes }}>
+  <form method="post" action="{{ routes.cart_add_url }}">
+    <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+
+    <button type="submit">
+      {{ block.settings.button_text | default: 'Thêm vào giỏ hàng' }}
+    </button>
+  </form>
+</div>
+
+{% schema %}
+{
+  "name": "Product-button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Chữ trên nút",
+      "default": "Thêm vào giỏ hàng"
+    },
+    {
+      "type": "font_picker",
+      "id": "button_font",
+      "label": "Font chữ",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "label": "Kích thước chữ",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Màu nền nút",
+      "default": "#000000"
+    }
+  ],
+  "presets": [{ "name": "Product-button" }]
+}
+{% endschema %}

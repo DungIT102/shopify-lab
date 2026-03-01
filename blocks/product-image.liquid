@@ -1,0 +1,65 @@
+<style>
+  .block-image-{{ block.id }} {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+
+    {% if block.settings.aspect_ratio != 'auto' %}
+      aspect-ratio: {{ block.settings.aspect_ratio }};
+      width: 100%;
+    {% endif %}
+  }
+
+  .block-image-{{ block.id }} img,
+  .block-image-{{ block.id }} svg {
+    width: 100%;
+    display: block;
+
+    {% if block.settings.aspect_ratio != 'auto' %}
+      height: 100%;
+      object-fit: {{ block.settings.image_fit }};
+    {% else %}
+      height: auto;
+    {% endif %}
+  }
+</style>
+
+<div class="block-image-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% if product.featured_image %}
+    {{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title }}
+  {% else %}
+    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Product-image",
+  "settings": [
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Tỷ lệ khung hình",
+      "options": [
+        { "value": "auto", "label": "Tự nhiên (Auto)" },
+        { "value": "1 / 1", "label": "Vuông (1:1)" },
+        { "value": "3 / 4", "label": "Dọc (3:4)" },
+        { "value": "16 / 9", "label": "Ngang (16:9)" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Kiểu hiển thị (Khi bị ép khung)",
+      "options": [
+        { "value": "cover", "label": "Lấp đầy (Cover - Cắt ảnh thừa)" },
+        { "value": "contain", "label": "Thu gọn (Contain - Hiện toàn bộ ảnh)" },
+        { "value": "fill", "label": "Kéo giãn (Fill - Có thể méo ảnh)" }
+      ],
+      "default": "cover"
+    }
+  ],
+  "presets": [{ "name": "Product-image" }]
+}
+{% endschema %}

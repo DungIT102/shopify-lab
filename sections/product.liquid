@@ -1,0 +1,26 @@
+<div class="custom-product-container-{{ section.id }}" style="max-width: 600px; margin: 40px auto; padding: 20px;">
+  {% if product == blank %}
+    <p style="text-align: center;">Chưa có sản phẩm</p>
+  {% else %}
+    {% for block in section.blocks %}
+      {% render block %}
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+<style>
+  .block-price-{{ block.id }} {
+    font-family: {{ block.settings.price_font.family }}, {{ block.settings.price_font.fallback_families }};
+    font-size: {{ block.settings.price_size }}px;
+    color: {{ block.settings.price_color }};
+    margin-bottom: 25px;
+    text-align: center;
+  }
+</style>
+
+<div class="block-price-{{ block.id }}" {{ block.shopify_attributes }}>
+  {{ product.price | money | default: '500,000 VNĐ' }}
+</div>
+
+{% schema %}
+{
+  "name": "Product-price",
+  "settings": [
+    {
+      "type": "font_picker",
+      "id": "price_font",
+      "label": "Font chữ",
+      "default": "sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "label": "Kích thước chữ",
+      "min": 14,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Màu sắc giá",
+      "default": "#d32f2f"
+    }
+  ],
+  "presets": [{ "name": "Product-price" }]
+}
+{% endschema %}
